@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -104,6 +103,7 @@
         <input type="hidden" name="recordType" value="012Vw000007hTp7">
         <input type="hidden" id="sucursal-field" name="00NVw00000378PZ" value="">
         <input type="hidden" id="pedido-field" name="00NVw000005IxUz" value="">
+        <input type="hidden" id="sucursal-pedido-field" name="00NVw000005Z2Dl" value="">
 <input type="hidden" name="00NVw00000512D0" value="COTO Online">
 
         <div class="nps-box">
@@ -163,6 +163,10 @@
     var sucursal = params.get('suc');
     if (sucursal) {
       document.getElementById('sucursal-field').value = sucursal;
+    }
+    var sucPedido = (params.get('s') || '').trim();
+    if (/^[0-9]{3}$/.test(sucPedido)) {
+      document.getElementById('sucursal-pedido-field').value = sucPedido;
     }
     var pedido = (params.get('p') || '').trim();
     if (/^[A-Za-z0-9_-]{1,40}$/.test(pedido)) {
